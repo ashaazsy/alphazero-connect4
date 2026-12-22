@@ -4,7 +4,22 @@ A from-scratch implementation of DeepMind's AlphaZero self-play reinforcement-le
 algorithm, applied to Connect Four. The agent starts with **no game knowledge beyond
 the rules** and improves purely by playing against itself.
 
-Components
+## Results
+
+After 40 training iterations (2,560 self-play games, about 20 minutes on an Apple Silicon
+CPU), the best network was evaluated with 200 MCTS simulations per move, 40 games per opponent:
+
+| Opponent | Wins | Draws | Losses | Score |
+|---|---|---|---|---|
+| Random player | 40 | 0 | 0 | 1.000 |
+| Minimax (alpha-beta), depth 4 | 40 | 0 | 0 | 1.000 |
+| Minimax (alpha-beta), depth 6 | 26 | 5 | 9 | 0.713 |
+| Its own iteration-5 checkpoint | 39 | 0 | 1 | 0.975 |
+
+Score counts a win as 1 and a draw as 0.5. Trained checkpoints are not included in the
+repository; the commands under [Usage](#usage) reproduce a run.
+
+## Components
 
 | Piece | Where | What it does |
 |---|---|---|
@@ -69,8 +84,7 @@ self-play stats, losses, arena score, baseline evals), `checkpoints/{best,latest
 * **Canonical board** — everything is from the mover's perspective, so the network never
   needs to be told whose turn it is, and values simply flip sign between parent and child.
 * **Batched lock-step MCTS** — `selfplay_parallel` games each advance one simulation per
-  round; leaves from all games are evaluated in one forward pass. On CPU this gives ~5k
-  evaluations/s for the default network.
+  round; leaves from all games are evaluated in one forward pass.
 * **Symmetry augmentation** — mirrored positions share the same value and a mirrored policy.
 * **Not (yet) included**: tree reuse between moves, playout-cap randomisation, a perfect
   solver for evaluation (a depth-limited minimax is used as the fixed benchmark).
