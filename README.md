@@ -7,17 +7,31 @@ the rules** and improves purely by playing against itself.
 ## Results
 
 After 40 training iterations (2,560 self-play games, about 20 minutes on an Apple Silicon
-CPU), the best network was evaluated with 200 MCTS simulations per move, 40 games per opponent:
+CPU), the best network was evaluated with 200 MCTS simulations per move. Each opponent played
+200 games, 40 for each of five random seeds:
 
 | Opponent | Wins | Draws | Losses | Score |
 |---|---|---|---|---|
-| Random player | 40 | 0 | 0 | 1.000 |
-| Minimax (alpha-beta), depth 4 | 40 | 0 | 0 | 1.000 |
-| Minimax (alpha-beta), depth 6 | 26 | 5 | 9 | 0.713 |
-| Its own iteration-5 checkpoint | 39 | 0 | 1 | 0.975 |
+| Random player | 200 | 0 | 0 | 1.000 |
+| Minimax (alpha-beta), depth 4 | 177 | 11 | 12 | 0.913 |
+| Minimax (alpha-beta), depth 6 | 153 | 16 | 31 | 0.805 |
+| Its own iteration-5 checkpoint | 195 | 0 | 5 | 0.975 |
 
 Score counts a win as 1 and a draw as 0.5. Trained checkpoints are not included in the
-repository; the commands under [Usage](#usage) reproduce a run.
+repository; use the commands under [Usage](#usage) to train your own.
+
+![Evaluation scores during training](docs/images/evaluation.png)
+
+## Documentation
+
+| Guide | Contents |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | Modules, data flow, network and design decisions |
+| [Algorithm](docs/ALGORITHM.md) | Search, self-play, loss, and differences from AlphaZero |
+| [Training](docs/TRAINING.md) | Running, resuming, all settings and troubleshooting |
+| [Results](docs/RESULTS.md) | Full results, charts and limitations |
+| [Python usage](docs/API.md) | Using the search, players and trainer from code |
+| [Contributing](CONTRIBUTING.md) | Setup, tests and conventions |
 
 ## Components
 
